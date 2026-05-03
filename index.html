@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shelf — Your Reading Life</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MAIN APP -->
+  <div id="app-screen">
+
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="nav-logo-icon">📚</span>
+        <span class="nav-logo-text">Shelf</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-share-nav" id="btn-share-list">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share List
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1 class="hero-title">Your Reading Life</h1>
+      <p class="hero-sub">Track what you want to read. Celebrate what you've finished.</p>
+    </div>
+
+    <main class="main-content">
+
+      <div class="add-book-section">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="book-search-input" class="book-search-input" placeholder="Search for a book by title or author..." autocomplete="off" />
+          <button class="search-clear hidden" id="search-clear">✕</button>
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+        <button class="btn-add-manual" id="btn-add-manual">+ Add Manually</button>
+      </div>
+
+      <div class="list-tabs">
+        <button class="list-tab active" data-list="want">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Want to Read
+          <span class="tab-count" id="want-count">0</span>
+        </button>
+        <button class="list-tab" data-list="read">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Read
+          <span class="tab-count" id="read-count">0</span>
+        </button>
+      </div>
+
+      <div id="list-want" class="book-list active">
+        <div class="empty-state" id="empty-want">
+          <div class="empty-icon">📖</div>
+          <p class="empty-title">Your reading queue is empty.</p>
+          <span class="empty-sub">Search for a book above to get started.</span>
+        </div>
+        <div class="books-grid" id="grid-want"></div>
+      </div>
+
+      <div id="list-read" class="book-list">
+        <div class="empty-state" id="empty-read">
+          <div class="empty-icon">✅</div>
+          <p class="empty-title">Nothing marked as read yet.</p>
+          <span class="empty-sub">Check off books from your list, or add one directly.</span>
+        </div>
+        <div class="books-grid" id="grid-read"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- SHARED VIEW (read-only) -->
+  <div id="shared-screen" class="screen-hidden">
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="nav-logo-icon">📚</span>
+        <span class="nav-logo-text">Shelf</span>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-primary-sm">Build My List →</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1 class="hero-title" id="shared-owner-name">A Reading List</h1>
+      <p class="hero-sub" id="shared-date"></p>
+    </div>
+    <main class="main-content">
+      <div class="list-tabs">
+        <button class="list-tab active" data-shared-list="want">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Want to Read
+          <span class="tab-count" id="shared-want-count">0</span>
+        </button>
+        <button class="list-tab" data-shared-list="read">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Read
+          <span class="tab-count" id="shared-read-count">0</span>
+        </button>
+      </div>
+      <div id="shared-list-want" class="book-list active">
+        <div class="empty-state"><div class="empty-icon">📖</div><p class="empty-title">Nothing on the want-to-read list.</p></div>
+        <div class="books-grid" id="shared-grid-want"></div>
+      </div>
+      <div id="shared-list-read" class="book-list">
+        <div class="empty-state"><div class="empty-icon">✅</div><p class="empty-title">No books read yet.</p></div>
+        <div class="books-grid" id="shared-grid-read"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div id="review-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">How was it?</h3>
+        <button class="modal-close" id="review-modal-close">✕</button>
+      </div>
+      <div class="modal-book-preview" id="review-book-preview"></div>
+      <div class="modal-body">
+        <div class="star-section">
+          <p class="field-label">Your Rating</p>
+          <div class="star-rating" id="star-rating">
+            <span class="star" data-val="1">★</span>
+            <span class="star" data-val="2">★</span>
+            <span class="star" data-val="3">★</span>
+            <span class="star" data-val="4">★</span>
+            <span class="star" data-val="5">★</span>
+          </div>
+          <span class="rating-hint" id="rating-hint">Click a star to rate</span>
+        </div>
+        <div class="field-group">
+          <p class="field-label">Comments <span class="field-optional">(optional)</span></p>
+          <textarea id="review-text" class="review-textarea" placeholder="What did you think?"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="btn-skip-review">Skip</button>
+          <button class="btn-primary-sm" id="btn-save-review">Save Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL ADD MODAL -->
+  <div id="manual-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Book Manually</h3>
+        <button class="modal-close" id="manual-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <p class="field-label">Title <span class="field-required">*</span></p>
+          <input type="text" id="manual-title" class="field-input" placeholder="Book title" />
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <p class="field-label">Author</p>
+            <input type="text" id="manual-author" class="field-input" placeholder="Author name" />
+          </div>
+          <div class="field-group">
+            <p class="field-label">Year</p>
+            <input type="number" id="manual-year" class="field-input" placeholder="e.g. 2023" min="1000" max="2099" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <p class="field-label">Genre</p>
+            <input type="text" id="manual-genre" class="field-input" placeholder="e.g. Fiction" />
+          </div>
+          <div class="field-group">
+            <p class="field-label">Pages</p>
+            <input type="number" id="manual-pages" class="field-input" placeholder="Page count" min="1" />
+          </div>
+        </div>
+        <div class="field-group">
+          <p class="field-label">Cover Image URL <span class="field-optional">(optional)</span></p>
+          <input type="url" id="manual-cover" class="field-input" placeholder="https://..." />
+        </div>
+        <div class="radio-group">
+          <p class="field-label">Add to</p>
+          <div class="radio-options">
+            <label class="radio-label"><input type="radio" name="manual-list" value="want" checked /><span>Want to Read</span></label>
+            <label class="radio-label"><input type="radio" name="manual-list" value="read" /><span>Already Read</span></label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="btn-cancel-manual">Cancel</button>
+          <button class="btn-primary-sm" id="btn-save-manual">Add Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div id="share-modal" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Share Your List</h3>
+        <button class="modal-close" id="share-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="share-info">Anyone with this link can view a <strong>snapshot</strong> of your current list (read-only).</p>
+        <div class="field-group">
+          <p class="field-label">Your name (shown on shared page)</p>
+          <input type="text" id="share-name-input" class="field-input" placeholder="e.g. Chris's Shelf" />
+        </div>
+        <div class="share-url-row">
+          <input type="text" id="share-url-output" class="field-input share-url-field" readonly placeholder="Click Generate to create link" />
+          <button class="btn-copy" id="btn-generate-url">Generate</button>
+        </div>
+        <div class="share-actions" id="share-actions" style="display:none">
+          <button class="btn-share-native" id="btn-copy-url">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Link
+          </button>
+          <button class="btn-share-native" id="btn-share-text">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Text
+          </button>
+          <button class="btn-share-native" id="btn-share-email">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK DETAIL MODAL -->
+  <div id="detail-modal" class="modal-overlay hidden">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title">Book Details</h3>
+        <button class="modal-close" id="detail-modal-close">✕</button>
+      </div>
+      <div id="detail-content" class="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
